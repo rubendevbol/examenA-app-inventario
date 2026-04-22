@@ -1,0 +1,39 @@
+from flask import Flask, render_template, request, url_for
+import sqlite3 as sql
+
+app = Flask(__name__)
+
+def init_database():
+    conn = sql.connect("inventario.db")
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+					CREATE TABLE IF NOT EXISTS productos(
+						id INTEGER PRIMARY KEY,
+						nombre TEXT NOT NULL,
+						categoria TEXT NOT NULL,
+						precio REAL NOT NULL,
+						stock INTEGER NOT NULL
+					)
+                """)
+    conn.commit()
+    conn.close()
+init_database()
+    
+@app.route("/")
+def inicio():
+    conn = sql.connect("inventario.db")
+    conn.row_factory = sql.Row
+    
+    cursor = conn.cursor()
+    cursor.execute("""
+					SELECT * FORM productos
+                """)
+    
+    personas = cursor.fetchall()
+    return render_template("index.html", personas = personas)
+
+
+if __name__ == "__main__":
+    app.run(debug=True, port=2300)
+    
