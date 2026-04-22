@@ -67,6 +67,33 @@ def editar_producto(id):
     conn.close()
     return render_template("edit.html", persona=persona)
 
+@app.route("/update",methods=["POST"])
+def actualizar_productos():
+    nombre = request.form.get("nombre")
+    categoria = request.form.get("categoria")
+    precio = request.form.get("precio")
+    
+    conn = sql.connect("inventario.db")
+    cursor = conn.cursor()
+    
+    cursor.execute("""UPDATE productos SET nombre=?, categoria=?, precio=? WEHRE id=?""",(nombre,categoria,precio,id))
+    conn.commit()
+    conn.close()
+    return redirect("/")
+
+@app.route("/delete/<int:id>")
+def eliminar_producto():
+    conn = sql.connect("inventario.db")
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+                    DELETE FROM productos WHERE id = ?
+                """,(id,))
+    
+    conn.commit()
+    conn.close()
+    return redirect("/")
+
 
 
 if __name__ == "__main__":
