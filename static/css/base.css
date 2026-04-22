@@ -1,0 +1,61 @@
+:root {
+	--brand: #1f6f8b;
+	--brand-soft: #ebf6fa;
+	--bg-page: #f4f8fb;
+	--text-main: #1e2933;
+}
+
+body {
+	background: linear-gradient(120deg, #f8fbfd 0%, var(--bg-page) 100%);
+	color: var(--text-main);
+}
+
+.navbar-brand {
+	font-weight: 700;
+	color: var(--brand) !important;
+}
+
+.main {
+	min-height: calc(100vh - 70px);
+}
+
+.inicio-wrap {
+	max-width: 1050px;
+	margin: 0 auto;
+}
+
+.formulario-wrap {
+	max-width: 760px;
+	margin: 0 auto;
+}
+
+.tarjeta-suave {
+	border: 1px solid #dce9ef;
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 10px 24px rgba(13, 38, 59, 0.08);
+}
+
+.table thead th {
+	border-top: 0;
+}
+
+.btn-primary {
+	background-color: var(--brand);
+	border-color: var(--brand);
+}
+
+.btn-primary:hover {
+	background-color: #195e76;
+	border-color: #195e76;
+}
+
+@media (max-width: 768px) {
+	.main {
+		padding-top: 1rem;
+	}
+
+	.inicio-wrap h2 {
+		font-size: 1.4rem;
+	}
+}
