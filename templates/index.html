@@ -3,5 +3,32 @@
 {% block title %}Inicio{% endblock %}
 
 {% block content %}
-	
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th scope="col">#</th>
+			<th scope="col">Nombre</th>
+			<th scope="col">Categoria</th>
+			<th scope="col">Precio</th>
+			<th scope="col">Stock</th>
+		</tr>
+	</thead>
+	<tbody>
+		{% if productos %}
+		{% for p in productos %}
+		<tr>
+			<th scope="row">{{p["id"]}}</th>
+			<td>{{p["nombre"]}}</td>
+			<td>{{p["categoria"]}}</td>
+			<td>Bs {{p["precio"]}}</td>
+			<td>{{p["stock"]}} u.</td>
+		</tr>
+		{% endfor %}
+		{% else %}
+		<div class="alert alert-danger" role="alert">
+			No hay productos
+		</div>
+		{% endif %}
+	</tbody>
+</table>
 {% endblock %}

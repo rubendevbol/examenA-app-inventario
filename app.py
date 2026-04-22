@@ -27,11 +27,12 @@ def inicio():
     
     cursor = conn.cursor()
     cursor.execute("""
-					SELECT * FORM productos
+					SELECT * FROM productos
                 """)
     
-    personas = cursor.fetchall()
-    return render_template("index.html", personas = personas)
+    productos = cursor.fetchall()
+    conn.close()
+    return render_template("index.html", productos=productos)
 
 @app.route("/crear")
 def crear():
@@ -42,14 +43,15 @@ def registrar_producto():
     nombre = request.form.get("nombre")
     categoria = request.form.get("categoria")
     precio = request.form.get("precio")
+    stock = request.form.get("stock", 0)
     
     conn = sql.connect("inventario.db")
     cursor = conn.cursor()
     
     cursor.execute("""
 					INSERT INTO productos (nombre,categoria,precio)
-					VALUE (?,?,?)
-                """,(nombre,categoria,precio))
+                    VALUES (?,?,?,?)
+                    """,(nombre,categoria,precio,stock))
     conn.commit()
     conn.close()
     return redirect("/")
