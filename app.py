@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, url_for
+from flask import Flask, render_template, request, url_for, redirect
 import sqlite3 as sql
 
 app = Flask(__name__)
@@ -32,6 +32,41 @@ def inicio():
     
     personas = cursor.fetchall()
     return render_template("index.html", personas = personas)
+
+@app.route("/crear")
+def crear():
+    return render_template("crear.html")
+
+@app.route("/registrar", methods=["POST"])
+def registrar_producto():
+    nombre = request.form.get("nombre")
+    categoria = request.form.get("categoria")
+    precio = request.form.get("precio")
+    
+    conn = sql.connect("inventario.db")
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+					INSERT INTO productos (nombre,categoria,precio)
+					VALUE (?,?,?)
+                """,(nombre,categoria,precio))
+    conn.commit()
+    conn.close()
+    return redirect("/")
+
+@app.route("/editar/<int:id>")
+def editar_producto(id):
+    conn = sql.connect("inventario.db")
+    conn.row_factory = sql.Row
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+                    SELECT * FROM producto WHERE id =?
+                """(id,))
+    persona = cursor.fetchone()
+    conn.close()
+    return render_template("edit.html", persona=persona)
+
 
 
 if __name__ == "__main__":
